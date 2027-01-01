@@ -1457,7 +1457,16 @@ export interface HealthResponse {
   timestamp: string;
 }
 
+/**
+ * The data region of a team's account.
+ *
+ * It says where the team's mail is sent and received; DNS records, the Sandbox
+ * domain and inbound mail servers follow it.
+ */
+export type DataRegion = "eu" | "us";
+
 export interface AuthCheckResponse {
   team_id: number;
+  region?: DataRegion;
   timestamp: string;
 }

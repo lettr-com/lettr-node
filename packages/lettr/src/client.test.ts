@@ -76,6 +76,35 @@ describe("Lettr", () => {
           message: "API key is valid.",
           data: {
             team_id: 123,
+            region: "eu",
+            timestamp: "2024-01-15T10:30:00.000Z",
+          },
+        }),
+      });
+
+      const client = new Lettr("test-api-key");
+      const result = await client.authCheck();
+
+      expect(result.data).toEqual({
+        team_id: 123,
+        region: "eu",
+        timestamp: "2024-01-15T10:30:00.000Z",
+      });
+      expect(result.data!.region).toBe("eu");
+      expect(result.error).toBeNull();
+
+      const calledUrl = mockFetch.mock.calls[0]![0] as string;
+      expect(calledUrl).toBe("https://app.lettr.com/api/auth/check");
+    });
+
+    it("parses a response without region", async () => {
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          message: "API key is valid.",
+          data: {
+            team_id: 123,
             timestamp: "2024-01-15T10:30:00.000Z",
           },
         }),
@@ -88,10 +117,8 @@ describe("Lettr", () => {
         team_id: 123,
         timestamp: "2024-01-15T10:30:00.000Z",
       });
+      expect(result.data!.region).toBeUndefined();
       expect(result.error).toBeNull();
-
-      const calledUrl = mockFetch.mock.calls[0]![0] as string;
-      expect(calledUrl).toBe("https://app.lettr.com/api/auth/check");
     });
 
     it("returns api error on 401", async () => {
