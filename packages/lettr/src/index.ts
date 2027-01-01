@@ -193,4 +193,5 @@ export type {
   // System
   HealthResponse,
   AuthCheckResponse,
+  DataRegion,
 } from "./types";
