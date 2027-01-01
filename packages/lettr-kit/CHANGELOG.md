@@ -1,5 +1,12 @@
 # lettr-kit
 
+## 1.1.4
+
+### Patch Changes
+
+- Updated dependencies [3141658]
+  - lettr@1.8.0
+
 ## 1.1.3
 
 ### Patch Changes
